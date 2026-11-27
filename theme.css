@@ -392,7 +392,6 @@ body {
   --font-interface-theme: "Inscriptum Inter", -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
   --font-text-theme: georgia, "Noto Serif", "Times New Roman", serif;
   --font-monospace-theme: "JetBrains Mono", "SFMono-Regular", consolas, monospace;
-  --font-text-size: 18px;
   --line-height-normal: 1.667;
   --file-line-width: 700px;
   --line-width: 700px;
@@ -403,8 +402,8 @@ body {
   --h5-font: var(--font-interface);
   --h6-font: var(--font-interface);
   --h1-size: 1.8em;
-  --h2-size: 1.4em;
-  --h3-size: 1.3em;
+  --h2-size: 1.5em;
+  --h3-size: 1.2em;
   --h4-size: 1.12em;
   --h5-size: 1em;
   --h6-size: 0.9em;
@@ -449,9 +448,6 @@ body {
   --text-normal: #333;
   --text-muted: #6b6b6b;
   --text-faint: #767676;
-  --text-on-accent: #fff;
-  --text-accent: #242424;
-  --text-accent-hover: #000;
 
   /* WHY: calm-palette trade-off — a more opaque selection grays the text or
      the pane behind it (review 2026-11-23 F21); keep at 4:1-or-below. */
@@ -460,14 +456,6 @@ body {
   --highlight-background: #f5e9a9;
   --interactive-normal: #fafafa;
   --interactive-hover: #eee;
-  --interactive-accent: #242424;
-  --interactive-accent-hover: #000;
-  --color-accent: #242424;
-  --color-accent-1: #000;
-  --color-accent-2: #111;
-  --accent-h: 0;
-  --accent-s: 0%;
-  --accent-l: 14%;
   --color-base-00: #fff;
   --color-base-05: #fafafa;
   --color-base-10: #f5f5f5;
@@ -517,22 +505,11 @@ body {
   --text-normal: #c7c7c4;
   --text-muted: #a3a3a1;
   --text-faint: #8c8c8c;
-  --text-on-accent: #252526;
-  --text-accent: #e8e8e5;
-  --text-accent-hover: #f4f4f1;
   --text-selection: #484849;
   --text-highlight-bg: #5a5026;
   --highlight-background: #5a5026;
   --interactive-normal: #2d2d2e;
   --interactive-hover: #3c3c3d;
-  --interactive-accent: #e8e8e5;
-  --interactive-accent-hover: #f0f0ed;
-  --color-accent: #e8e8e5;
-  --color-accent-1: #f0f0ed;
-  --color-accent-2: #f4f4f1;
-  --accent-h: 0;
-  --accent-s: 0%;
-  --accent-l: 87%;
   --color-base-00: #252526;
   --color-base-05: #2a2a2b;
   --color-base-10: #2d2d2e;
@@ -614,7 +591,7 @@ body {
    outside .texto-editor is not covered by the theme. */
 body .note > .texto-editor {
   font-family: var(--font-text);
-  font-size: var(--font-text-size);
+  font-size: calc(var(--font-text-size) * 1.0625);
   line-height: var(--line-height-normal);
 }
 
@@ -693,12 +670,10 @@ body .note .note-property-add__btn {
 }
 
 /* CONTRACT: Inscriptum's floating format menu keeps a dark surface in both
-   modes; its local accents must stay light even on a light document. */
+   modes, so its neutral text stays light. */
 body .bubble-menu-bar {
   --text-normal: #e6e6ee;
   --text-muted: #a9abb6;
-  --text-accent: #e6e6ee;
-  --interactive-accent: #e6e6ee;
   --background-modifier-hover: #2c2c34;
   --background-modifier-active-hover: #35353e;
 }
@@ -763,8 +738,6 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 @media (max-width: 600px) {
   body {
     --h1-size: 1.8em;
-    --h2-size: 1.45em;
-    --h3-size: 1.22em;
   }
 }
 
@@ -806,6 +779,47 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 .notepad-view-container.is-mobile .texto-extension-task-item-host > label .texto-task-check {
   width: 20px;
   height: 20px;
+}
+
+/* stylelint-enable selector-class-pattern */
+
+/* Article text follows the user's Obsidian size. */
+.markdown-source-view .cm-content,
+.markdown-preview-view .markdown-preview-sizer {
+  font-size: calc(var(--font-text-size) * 1.0625);
+}
+
+/* Task links remain identifiable without overwhelming dense lists. */
+/* stylelint-disable selector-class-pattern -- HyperMD-task-line is an Obsidian class. */
+.texto-extension-task-item-host > .content > p,
+.markdown-rendered li.task-list-item,
+.markdown-source-view .HyperMD-task-line {
+  line-height: 1.6;
+}
+
+.texto-extension-task-item-host,
+.markdown-rendered li.task-list-item,
+.markdown-source-view .HyperMD-task-line {
+  padding-block: 1px;
+}
+
+.texto-extension-task-item-host > .content > p a,
+.markdown-rendered li.task-list-item > a,
+.markdown-rendered li.task-list-item > p a,
+.markdown-source-view .HyperMD-task-line .cm-link,
+.markdown-source-view .HyperMD-task-line .cm-url {
+  color: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.texto-extension-task-item-host > .content > p a:hover,
+.texto-extension-task-item-host > .content > p a:focus-visible,
+.markdown-rendered li.task-list-item > a:hover,
+.markdown-rendered li.task-list-item > a:focus-visible,
+.markdown-rendered li.task-list-item > p a:hover,
+.markdown-rendered li.task-list-item > p a:focus-visible {
+  color: var(--text-accent);
 }
 
 /* stylelint-enable selector-class-pattern */
