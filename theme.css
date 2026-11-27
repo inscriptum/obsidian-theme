@@ -435,6 +435,7 @@ body {
 }
 
 .theme-light {
+  --inscriptum-task-check-ink: #000;
   --background-primary: #fff;
   --background-primary-alt: #fafafa;
   --background-secondary: #f5f5f5;
@@ -502,6 +503,7 @@ body {
 }
 
 .theme-dark {
+  --inscriptum-task-check-ink: #fff;
   --background-primary: #252526;
   --background-primary-alt: #2a2a2b;
   --background-secondary: #212122;
@@ -765,3 +767,45 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
     --h3-size: 1.22em;
   }
 }
+
+/* Inscriptum plugin task checkbox presentation. */
+/* stylelint-disable selector-class-pattern -- Plugin component class names are external. */
+
+:where(.note-view-container, .notepad-view-container) .texto-extension-task-item-host > label .custom-icon,
+:where(.note-view-container, .notepad-view-container) .texto-extension-task-item-host > label .texto-task-check {
+  width: 20px;
+  height: 20px;
+}
+
+.texto-extension-task-item-host > label .texto-task-check {
+  overflow: visible;
+}
+
+.texto-extension-task-item-host[data-checked="true"] > label .texto-task-check__box {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--text-normal) 30%, transparent);
+}
+
+.texto-extension-task-item-host[data-checked="true"] > label .texto-task-check__mark {
+  stroke: var(--inscriptum-task-check-ink);
+  transform: translateY(-2px) scale(1.4, 1.6);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- The input follows its visible icon in the plugin DOM. */
+.texto-extension-task-item-host > label:has(input:focus-visible) .texto-task-check {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+.note-view-container.is-mobile .texto-extension-task-item-host > label .custom-icon,
+.notepad-view-container.is-mobile .texto-extension-task-item-host > label .custom-icon,
+.note-view-container.is-mobile .texto-extension-task-item-host > label .texto-task-check,
+.notepad-view-container.is-mobile .texto-extension-task-item-host > label .texto-task-check {
+  width: 20px;
+  height: 20px;
+}
+
+/* stylelint-enable selector-class-pattern */

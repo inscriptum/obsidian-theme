@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Give Inscriptum task checkboxes a larger, transparent design with a high-contrast checkmark and keyboard focus indicator.
+
 ## [0.1.0] - 2026-11-23
 - A calm reading theme for Obsidian: neutral light and dark palettes, 18 px article text and a 700 px reading column.
 - Inter for interface and headings ships embedded offline (Cyrillic and Latin variable subsets), so documents render the same without network access.
