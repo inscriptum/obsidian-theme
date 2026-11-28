@@ -4,6 +4,7 @@
 
 - Give Inscriptum task checkboxes a larger, transparent design with a high-contrast checkmark and keyboard focus indicator.
 - Improve article readability and task-list rhythm while respecting the Obsidian accent color and text-size setting.
+- Restore monochrome default accents, keep dark formatting menus readable, and match checkbox marks to the selected accent.
 
 ## [0.1.0] - 2026-11-23
 - A calm reading theme for Obsidian: neutral light and dark palettes, 18 px article text and a 700 px reading column.
