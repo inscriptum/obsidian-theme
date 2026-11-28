@@ -815,7 +815,6 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 .markdown-source-view .HyperMD-task-line .cm-link,
 .markdown-source-view .HyperMD-task-line .cm-url {
   color: inherit;
-  text-decoration: underline;
   overflow-wrap: anywhere;
 }
 
@@ -826,19 +825,5 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 .markdown-rendered li.task-list-item > p a:hover,
 .markdown-rendered li.task-list-item > p a:focus-visible {
   color: var(--text-accent);
+  text-decoration: underline;
 }
-
-/* stylelint-enable selector-class-pattern */
-
-/* The background is independent of the task link color and stays visible with
-   monochrome accents. HyperMD-task-line is an external Obsidian class. */
-/* stylelint-disable selector-class-pattern, no-descending-specificity */
-body .note .texto-editor a:hover,
-body .note .texto-editor a:focus-visible,
-.markdown-rendered a:hover,
-.markdown-rendered a:focus-visible,
-.markdown-source-view .HyperMD-task-line .cm-link:hover,
-.markdown-source-view .HyperMD-task-line .cm-url:hover {
-  background-color: color-mix(in srgb, var(--text-normal) 16%, transparent);
-}
-/* stylelint-enable selector-class-pattern, no-descending-specificity */
