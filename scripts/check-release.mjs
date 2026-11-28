@@ -278,7 +278,7 @@ function checkFontCoverage(css) {
   }
 }
 
-export function validateReleaseData({ manifest, pkg, versions, lock, css }) {
+export function validateReleaseData({ manifest, pkg, versions, lock, css, releaseTag = process.env.RELEASE_TAG }) {
   assert.equal(manifest.name, "Inscriptum");
   assert.match(manifest.version, SEMVER);
   assert.equal(manifest.version, pkg.version);
@@ -300,9 +300,9 @@ export function validateReleaseData({ manifest, pkg, versions, lock, css }) {
   );
   assert.equal(currentMinAppVersion, manifest.minAppVersion);
 
-  if (process.env.RELEASE_TAG) {
+  if (releaseTag) {
     assert.equal(
-      process.env.RELEASE_TAG,
+      releaseTag,
       manifest.version,
       "RELEASE_TAG must match the released manifest.version",
     );

@@ -163,7 +163,7 @@ function releaseFixture(overrides = {}) {
     "0BSD",
     "Copyright (c) 2026 sumbad",
   ].join("\n");
-  return { manifest, pkg, versions, lock, css, ...overrides };
+  return { manifest, pkg, versions, lock, css, releaseTag: "", ...overrides };
 }
 
 test("validateReleaseData accepts the real release data on disk", () => {
@@ -205,19 +205,23 @@ test("validateReleaseData rejects non-x.y.z versions.json keys and values", () =
 });
 
 test("validateReleaseData rejects a RELEASE_TAG mismatch", () => {
+  assert.throws(
+    () => validateReleaseData(releaseFixture({ releaseTag: "9.9.9" })),
+    /RELEASE_TAG must match the released manifest\.version/,
+  );
+});
+
+test("fixtures ignore the release environment while real data checks the tag", () => {
   const original = process.env.RELEASE_TAG;
-  process.env.RELEASE_TAG = "9.9.9";
+  process.env.RELEASE_TAG = "0.2.0";
   try {
-    assert.throws(
-      () => validateReleaseData(releaseFixture()),
-      /RELEASE_TAG must match the released manifest\.version/,
-    );
+    assert.doesNotThrow(() => validateReleaseData(releaseFixture()));
+    const realData = releaseFixture();
+    delete realData.releaseTag;
+    assert.throws(() => validateReleaseData(realData), /RELEASE_TAG must match/);
   } finally {
-    if (original === undefined) {
-      delete process.env.RELEASE_TAG;
-    } else {
-      process.env.RELEASE_TAG = original;
-    }
+    if (original === undefined) delete process.env.RELEASE_TAG;
+    else process.env.RELEASE_TAG = original;
   }
 });
 
