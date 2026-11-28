@@ -563,7 +563,20 @@ body {
   background: transparent;
 }
 
+.markdown-preview-view,
+.markdown-source-view {
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+}
+
 .markdown-rendered a {
+  text-decoration: none;
+}
+
+.markdown-rendered a:hover,
+.markdown-rendered a:focus-visible {
   text-decoration: underline;
 }
 
@@ -827,3 +840,5 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
   color: var(--text-accent);
   text-decoration: underline;
 }
+
+/* stylelint-enable selector-class-pattern */
