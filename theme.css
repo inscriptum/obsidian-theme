@@ -506,7 +506,7 @@ body {
   --background-modifier-border-hover: #555556;
   --background-modifier-border-focus: #999;
   --background-modifier-form-field: #2a2a2b;
-  --text-normal: #c7c7c4;
+  --text-normal: #e0e0dd;
   --text-muted: #a3a3a1;
   --text-faint: #8c8c8c;
   --text-selection: #484849;
@@ -772,10 +772,6 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
   transform-origin: left center;
 }
 
-.theme-dark .texto-extension-task-item-host[data-checked="true"] > label .texto-task-check__mark {
-  filter: drop-shadow(0 0 1px var(--text-normal));
-}
-
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- The input follows its visible icon in the plugin DOM. */
 .texto-extension-task-item-host > label:has(input:focus-visible) .texto-task-check {
   outline: 2px solid var(--interactive-accent);
@@ -833,3 +829,16 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 }
 
 /* stylelint-enable selector-class-pattern */
+
+/* The background is independent of the task link color and stays visible with
+   monochrome accents. HyperMD-task-line is an external Obsidian class. */
+/* stylelint-disable selector-class-pattern, no-descending-specificity */
+body .note .texto-editor a:hover,
+body .note .texto-editor a:focus-visible,
+.markdown-rendered a:hover,
+.markdown-rendered a:focus-visible,
+.markdown-source-view .HyperMD-task-line .cm-link:hover,
+.markdown-source-view .HyperMD-task-line .cm-url:hover {
+  background-color: color-mix(in srgb, var(--text-normal) 16%, transparent);
+}
+/* stylelint-enable selector-class-pattern, no-descending-specificity */
