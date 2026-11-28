@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
 - Give Inscriptum task checkboxes a larger, transparent design with a high-contrast checkmark and keyboard focus indicator.
 - Improve article readability and task-list rhythm while respecting the Obsidian accent color and text-size setting.
 - Restore monochrome default accents, keep dark formatting menus readable, and match checkbox marks to the selected accent.
