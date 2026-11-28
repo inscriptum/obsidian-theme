@@ -1,25 +1,78 @@
 # Inscriptum
 
-A calm, typography-focused Obsidian theme with a paper-like reading surface, neutral gray surfaces and serif body text. It works with or without Inscriptum.
+[![Obsidian theme](https://img.shields.io/badge/Obsidian-theme-blueviolet?logo=obsidian&logoColor=white)](https://community.obsidian.md/themes/inscriptum)
+[![Latest release](https://img.shields.io/github/v/release/inscriptum/obsidian-theme?logo=github)](https://github.com/inscriptum/obsidian-theme/releases/latest)
+[![License](https://img.shields.io/github/license/inscriptum/obsidian-theme)](LICENSE)
 
-![Inscriptum light theme](screenshots/light.png)
-![Inscriptum dark theme](screenshots/dark.png)
+![Illustrated cover with the Inscriptum editor in light and dark themes](screenshots/cover.png)
+
+**A quieter space for reading and writing.**
+
+Inscriptum is an Obsidian theme built around comfortable typography, generous whitespace, and a calm, neutral interface. It gives your notes room to breathe, whether you write in Markdown or use the [Inscriptum editor](https://github.com/inscriptum/obsidian-plugin).
+
+## A closer look
+
+Light and dark palettes share the same editorial rhythm: serif text, clear headings, and a calm reading surface. The screenshots below show real Obsidian views; the cover above is an illustration.
+
+### Desktop
+
+**Markdown in Reading view**
+
+| Light | Dark |
+| :---: | :---: |
+| ![Desktop Markdown note in light mode](screenshots/markdown-light.png) | ![Desktop Markdown note in dark mode](screenshots/markdown-dark.png) |
+
+**Inscriptum notepad (`.um`)**
+
+| Light | Dark |
+| :---: | :---: |
+| ![Desktop Inscriptum notepad in light mode](screenshots/notepad-light.png) | ![Desktop Inscriptum notepad in dark mode](screenshots/notepad-dark.png) |
+
+### On your phone
+
+The same reading experience, adapted to a smaller screen. These screenshots were captured in Obsidian on an Android emulator.
+
+**Markdown**
+
+| Light | Dark |
+| :---: | :---: |
+| ![Mobile Markdown note in light mode](screenshots/mobile-markdown-light.png) | ![Mobile Markdown note in dark mode](screenshots/mobile-markdown-dark.png) |
+
+**Inscriptum notepad (`.um`)**
+
+| Light | Dark |
+| :---: | :---: |
+| ![Mobile Inscriptum notepad in light mode](screenshots/mobile-notepad-light.png) | ![Mobile Inscriptum notepad in dark mode](screenshots/mobile-notepad-dark.png) |
+
+The theme works with ordinary Obsidian notes in Reading view and Live Preview. It also styles Inscriptum `.note` and `.um` documents when the plugin is installed — the plugin is optional.
 
 ## Features
 
-- Light and dark palettes, with restrained panels, tabs, menus and navigation.
-- Georgia / system serif body text, bundled offline Inter for interface and headings, and a readable 18 px text default.
-- Standard Markdown Reading view and Live Preview use Obsidian theme variables. Inscriptum `.note` and `.um` documents receive matching typography through a small compatibility layer.
-- Existing editor behavior, document content, image layouts and toolbars stay owned by the plugin. The theme also works without the Inscriptum plugin.
-- Font preferences in Obsidian continue to take precedence. On devices without Georgia, the installed serif fallback differs; this release does not bundle a serif font.
+- **Calm light and dark palettes** for the editor, panels, navigation, and menus.
+- **Editorial typography:** Georgia or a system serif for body text and offline Inter for the interface and headings.
+- **Built for your workflow:** Markdown and Inscriptum documents share a consistent reading experience.
+- **Your settings stay yours:** Obsidian's font, text-size, and accent preferences remain available. Serif fallback fonts vary by device.
+- **Works independently:** use the theme with or without the Inscriptum plugin.
 
-## Install locally
+## Installation
 
-1. Copy `manifest.json` and `theme.css` into `<vault>/.obsidian/themes/Inscriptum/`.
-2. Open **Settings → Appearance → Themes**, then select **Inscriptum**. If it is not listed, reload Obsidian.
-3. Select a Light, Dark, or system-adaptive base color scheme in Obsidian.
+### Community themes
 
-The theme has not been submitted to the community directory yet. After acceptance, it will be installable from **Settings → Appearance → Manage**.
+1. In Obsidian, open **Settings → Appearance → Themes → Manage**.
+2. Search for **Inscriptum**, then install and use the theme.
+3. Choose a light or dark color scheme, or follow your system setting.
+
+You can also visit [Inscriptum on Obsidian Themes](https://community.obsidian.md/themes/inscriptum).
+
+### Manually
+
+1. Download `manifest.json` and `theme.css` from the [latest release](https://github.com/inscriptum/obsidian-theme/releases/latest).
+2. Copy them into `<vault>/.obsidian/themes/Inscriptum/`.
+3. Open **Settings → Appearance → Themes** and select **Inscriptum**. If it is not listed, reload Obsidian.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and release instructions.
 
 ## License
 
