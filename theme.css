@@ -925,3 +925,21 @@ body .note .ProseMirror > :is(ul, ol) > * + * {
 }
 
 /* stylelint-enable selector-class-pattern */
+
+/* CONTRACT: ::spelling-error styles browser-flagged misspellings inside
+   editable content (Obsidian spellcheck setting; .cm-content carries
+   spellcheck="true") and the author decoration replaces the stock dotted
+   marker. Only the property subset allowed for highlight pseudo-elements is
+   used. The Inscriptum plugin editor sets spellcheck="false" — plugin-owned
+   behavior outside this rule's reach, so the selector never matches there.
+   --text-error is the app's own error red (#e93147 light, #fb464c dark),
+   ≥4.2:1 against both page backgrounds. */
+/* stylelint-disable plugin/no-unsupported-browser-features -- ::spelling-error
+   is the requested feature itself; where the pseudo or its decoration support
+   is partial the rule is ignored and the native marker stays. Verified live in
+   the target runtimes (desktop Chromium 142, Android emulator WebView). */
+::spelling-error {
+  text-decoration: var(--text-error) wavy underline;
+  text-decoration-thickness: 1px;
+}
+/* stylelint-enable plugin/no-unsupported-browser-features */
