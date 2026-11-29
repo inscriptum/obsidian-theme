@@ -934,10 +934,11 @@ body .note .ProseMirror > :is(ul, ol) > * + * {
    behavior outside this rule's reach, so the selector never matches there.
    The color mutes the app's own error red (#e93147 light, #fb464c dark) with
    the palette's faint gray (70/30, owner request for a faded tone) and
-   measures 4.75:1 light / 4.11:1 dark against the page backgrounds. Chromium
-   derives the wave geometry from the stroke width, so the 2px thickness is
-   what makes the waves larger and less frequent (no separate amplitude
-   parameter; text-decoration is the only line primitive the pseudo allows). */
+   measures 4.75:1 light / 4.11:1 dark against the page backgrounds. The
+   1px stroke is the thinnest the owner asked for; note Chromium derives the
+   wave geometry from the stroke width, so amplitude and frequency cannot be
+   tuned separately from thinness (no amplitude parameter; text-decoration is
+   the only line primitive the pseudo allows). */
 /* stylelint-disable plugin/no-unsupported-browser-features -- ::spelling-error
    is the requested feature itself; where the pseudo or its decoration support
    is partial the rule is ignored and the native marker stays. The rendering
@@ -946,6 +947,6 @@ body .note .ProseMirror > :is(ul, ol) > * + * {
    (no spellcheck service, nothing is flagged, the rule never matches). */
 ::spelling-error {
   text-decoration: color-mix(in srgb, var(--text-error) 70%, var(--text-faint)) wavy underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
 }
 /* stylelint-enable plugin/no-unsupported-browser-features */
