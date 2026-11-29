@@ -932,14 +932,20 @@ body .note .ProseMirror > :is(ul, ol) > * + * {
    marker. Only the property subset allowed for highlight pseudo-elements is
    used. The Inscriptum plugin editor sets spellcheck="false" — plugin-owned
    behavior outside this rule's reach, so the selector never matches there.
-   --text-error is the app's own error red (#e93147 light, #fb464c dark),
-   ≥4.2:1 against both page backgrounds. */
+   The color mutes the app's own error red (#e93147 light, #fb464c dark) with
+   the palette's faint gray (70/30, owner request for a faded tone) and
+   measures 4.75:1 light / 4.11:1 dark against the page backgrounds. Chromium
+   derives the wave geometry from the stroke width, so the 2px thickness is
+   what makes the waves larger and less frequent (no separate amplitude
+   parameter; text-decoration is the only line primitive the pseudo allows). */
 /* stylelint-disable plugin/no-unsupported-browser-features -- ::spelling-error
    is the requested feature itself; where the pseudo or its decoration support
-   is partial the rule is ignored and the native marker stays. Verified live in
-   the target runtimes (desktop Chromium 142, Android emulator WebView). */
+   is partial the rule is ignored and the native marker stays. The rendering
+   and the marker replacement are verified live on desktop Chromium 142; on
+   Android the emulator WebView was verified only for spellcheck inertia
+   (no spellcheck service, nothing is flagged, the rule never matches). */
 ::spelling-error {
-  text-decoration: var(--text-error) wavy underline;
-  text-decoration-thickness: 1px;
+  text-decoration: color-mix(in srgb, var(--text-error) 70%, var(--text-faint)) wavy underline;
+  text-decoration-thickness: 2px;
 }
 /* stylelint-enable plugin/no-unsupported-browser-features */
