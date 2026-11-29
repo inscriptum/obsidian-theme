@@ -732,6 +732,15 @@ body .bubble-menu-bar {
   --background-modifier-active-hover: #35353e;
 }
 
+/* CONTRACT: the menu's flat buttons keep the plugin's hard-coded dark chrome.
+   The plugin rule never resets box-shadow, so the stock button shadow — here
+   the theme's #8c8c8c boundary ring — leaks onto them and outlines every
+   item. Active buttons keep their own accent ring from the plugin's
+   higher-specificity rule. */
+body .bubble-menu-bar button {
+  box-shadow: none;
+}
+
 /* stylelint-disable-next-line selector-class-pattern -- ProseMirror is an external editor class. */
 body .texto-editor .ProseMirror {
   max-width: var(--file-line-width);
