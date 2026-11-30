@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-11-30
+
+- Buttons and accent labels ("Update", "Installed") in the dark palette are readable again: their text now follows the same light-accent rule Obsidian itself uses for custom accent colors.
+- Buttons and form fields in both palettes gain a clearly visible outline, so they no longer blend into the background before you hover them.
+- Misspelled words in the editor are marked with a soft, wavy dusty-red underline instead of the browser's default dotted mark. Android's WebView does not flag spelling at all, so nothing changes there.
 
 ## [0.2.0] - 2026-11-29
 
