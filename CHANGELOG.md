@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 - Refine text and list spacing, align task checkboxes, and use muted links that highlight on hover or keyboard focus.
 - Match Inscriptum table fonts and property value sizes to the interface.
 
