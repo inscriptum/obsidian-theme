@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Refine text and list spacing, align task checkboxes, and use muted links that highlight on hover or keyboard focus.
+- Match Inscriptum table fonts and property value sizes to the interface.
+
 ## [0.3.0] - 2026-11-30
 
 - Buttons and accent labels ("Update", "Installed") in the dark palette are readable again: their text now follows the same light-accent rule Obsidian itself uses for custom accent colors.

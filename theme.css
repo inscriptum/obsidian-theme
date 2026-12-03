@@ -392,7 +392,7 @@ body {
   --font-interface-theme: "Inscriptum Inter", -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
   --font-text-theme: georgia, "Noto Serif", "Times New Roman", serif;
   --font-monospace-theme: "JetBrains Mono", "SFMono-Regular", consolas, monospace;
-  --line-height-normal: 1.667;
+  --line-height-normal: 1.6;
   --file-line-width: 700px;
   --line-width: 700px;
   --h1-font: var(--font-interface);
@@ -565,6 +565,8 @@ body {
 
 .markdown-preview-view,
 .markdown-source-view {
+  --link-color: var(--text-muted);
+  --link-external-color: var(--text-muted);
   --link-decoration: none;
   --link-decoration-hover: underline;
   --link-external-decoration: none;
@@ -575,8 +577,13 @@ body {
   text-decoration: none;
 }
 
+body .note a {
+  color: var(--text-muted);
+}
+
 .markdown-rendered a:hover,
 .markdown-rendered a:focus-visible {
+  color: var(--text-accent);
   text-decoration: underline;
 }
 
@@ -671,7 +678,7 @@ body .note .note-property {
 }
 
 body .note .note-property-value {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   margin: 0;
 }
@@ -741,6 +748,8 @@ body .note .hljs-built-in {
 
 body:is(.theme-light, .theme-dark) .note .table-wrapper table {
   --inscriptum-table-border: var(--background-modifier-border);
+
+  font-family: var(--font-interface);
 }
 
 body:is(.theme-light, .theme-dark) .note .table-wrapper table :is(td, th) {
@@ -771,6 +780,10 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 
 .texto-extension-task-item-host > label .texto-task-check {
   overflow: visible;
+}
+
+body .note .texto-editor .ProseMirror ul[data-type="taskList"] .texto-extension-task-item-host > label {
+  margin-top: calc((1.6em - 20px) / 2);
 }
 
 .texto-extension-task-item-host[data-checked="true"] > label .texto-task-check__box {
@@ -808,6 +821,11 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
   font-size: calc(var(--font-text-size) * 1.0625);
 }
 
+body .note a:hover,
+body .note a:focus-visible {
+  color: var(--text-accent);
+}
+
 /* Task links remain identifiable without overwhelming dense lists. */
 /* stylelint-disable selector-class-pattern -- HyperMD-task-line is an Obsidian class. */
 .texto-extension-task-item-host > .content > p,
@@ -816,9 +834,9 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
   line-height: 1.6;
 }
 
-.texto-extension-task-item-host,
-.markdown-rendered li.task-list-item,
-.markdown-source-view .HyperMD-task-line {
+.texto-extension-task-item-host .texto-extension-task-item-host,
+.markdown-rendered li li.task-list-item,
+.markdown-source-view.mod-cm6 .HyperMD-task-line:not(.HyperMD-list-line-1).cm-line {
   padding-block: 1px;
 }
 
@@ -827,8 +845,36 @@ body:is(.theme-light, .theme-dark) .note .table-wrapper table th {
 .markdown-rendered li.task-list-item > p a,
 .markdown-source-view .HyperMD-task-line .cm-link,
 .markdown-source-view .HyperMD-task-line .cm-url {
-  color: inherit;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
+}
+
+body .note .ProseMirror > :is(ul, ol) > * + * {
+  margin-top: 8px;
+}
+
+.markdown-rendered :is(ul, ol):not(li :is(ul, ol)) > li {
+  padding-block: 0;
+}
+
+.markdown-rendered :is(ul, ol):not(li :is(ul, ol)) > li + li {
+  margin-top: 8px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line-1.cm-line {
+  padding-block: 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line + .HyperMD-list-line-1.cm-line {
+  padding-top: 8px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-list-line:not(.HyperMD-list-line-1) + .HyperMD-list-line-1.cm-line {
+  padding-top: calc(8px - var(--list-spacing));
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-task-line:not(.HyperMD-list-line-1) + .HyperMD-list-line-1.cm-line {
+  padding-top: 7px;
 }
 
 .texto-extension-task-item-host > .content > p a:hover,
